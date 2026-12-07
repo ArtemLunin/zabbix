@@ -1,8 +1,8 @@
 # zabbix scripts
 ## prep
-sudo chown -R zabbix:zabbix /etc/zabbix/scripts
-sudo chmod 740 /etc/zabbix/scripts/*.sh
-sudo chmod 640 /etc/zabbix/scripts/ssl_https.txt
+sudo chown -R zabbix:zabbix /etc/zabbix/scripts  
+sudo chmod 740 /etc/zabbix/scripts/*.sh  
+sudo chmod 640 /etc/zabbix/scripts/ssl_https.txt  
 ## test check
 ### we expect a JSON response containing a list of hosts
 sudo -u zabbix /etc/zabbix/scripts/disc_ssl_https.sh
