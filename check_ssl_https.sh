@@ -12,7 +12,21 @@ else
     PORT=443
 fi
 
-EXPIRE_DATE=$(timeout ${TIMEOUT} openssl s_client -connect "${HOST}:${PORT}" -servername "${HOST}" </dev/null 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d'=' -f2)
+# Подбираем флаг STARTTLS в зависимости от порта
+STARTTLS_OPTS=()
+case "$PORT" in
+    25|587)
+        STARTTLS_OPTS=(-starttls smtp)
+        ;;
+    143)
+        STARTTLS_OPTS=(-starttls imap)
+        ;;
+    110)
+        STARTTLS_OPTS=(-starttls pop3)
+        ;;
+esac
+
+EXPIRE_DATE=$(timeout "${TIMEOUT}" openssl s_client -connect "${HOST}:${PORT}" -servername "${HOST}" "${STARTTLS_OPTS[@]}" </dev/null 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d'=' -f2)
 
 if [ -n "${EXPIRE_DATE}" ]; then
     EXPIRE_SECS=$(date -d "${EXPIRE_DATE}" +%s)
